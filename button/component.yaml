@@ -140,7 +140,7 @@ ComponentDefinitions:
               =If(
                   lcsButton.IsBusy, "Working…",
                   locArmed, lcsButton.ConfirmLabel,
-                  lcsButton.FormatLabel(lcsButton.Label)
+                  Coalesce(IfError(lcsButton.FormatLabel(lcsButton.Label), lcsButton.Label), lcsButton.Label)
               )
             Appearance: |-
               =If(
